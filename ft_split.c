@@ -12,19 +12,12 @@
 
 #include "libft.h"
 
-int	chake_c(char s, int c)
-{
-	if (s == c)
-		return (1);
-	return (0);
-}
-
 int	ft_word_len(const char *s, char c)
 {
 	int	i;
 
 	i = 0;
-	while (s[i] && !chake_c(s[i], c))
+	while (s[i] && s[i] != c)
 		i++;
 	return (i);
 }
@@ -36,12 +29,12 @@ int	count_word(const char *s, int c)
 	count = 0;
 	while (*s)
 	{
-		while (*s && chake_c(*s, c))
+		while (*s && *s == c)
 			s++;
 		if (*s)
 		{
 			count++;
-			while (*s && !chake_c(*s, c))
+			while (*s && *s != c)
 				s++;
 		}
 	}
@@ -55,7 +48,7 @@ char	*ftt_strdup(const char *s, char c)
 	int		i;
 
 	len = ft_word_len(s, c);
-	dup = malloc(len * sizeof(char) + 1);
+	dup = malloc(len + 1);
 	if (!dup)
 		return (NULL);
 	i = 0;
@@ -68,26 +61,33 @@ char	*ftt_strdup(const char *s, char c)
 	return (dup);
 }
 
+void	*free_all(char **result, int i){
+	while(i-- > 0)
+		free(result[i]);
+	free(result);
+	return (NULL);
+}
+
 char	**ft_split(char const *s, char c)
 {
 	int		len_word;
 	int		i;
 	char	**result;
 
-	len_word = count_word(s, c);
-	result = malloc((len_word + 1) * sizeof(char *));
-	if (!result)
+	if(!s || !(result = malloc((count_word(s, c) + 1) * sizeof(char *))))
 		return (NULL);
 	i = 0;
 	while (*s)
 	{
-		while (*s && chake_c(*s, c))
+		while (*s && *s == c)
 			s++;
 		if (*s)
 		{
 			result[i] = ftt_strdup(s, c);
+			if(!result[i])
+				return (free_all(result, i));
 			i++;
-			while (*s && !chake_c(*s, c))
+			while (*s && *s != c)
 				s++;
 		}
 	}

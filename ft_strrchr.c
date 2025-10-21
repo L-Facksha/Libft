@@ -26,10 +26,6 @@ char	*ft_strrchr(const char *s, int c)
 		s++;
 	}
 	if (*s == x)
-	{
 		tmp = (char *)s;
-		return (tmp);
-	}
-	else
-		return (tmp);
+	return (tmp);
 }

@@ -36,7 +36,7 @@ $(NAME): $(OBJECT)
 	ar rcs $(NAME) $(OBJECT) 
 
 bonus: $(OBJECT) $(BONUS_OBJ)
-	ar rcs $(NAME) &(OBJECT) $(BONUS_OBJ)
+	ar rcs $(NAME) $(OBJECT) $(BONUS_OBJ)
 
 %.o: %.c 
 	$(CC) $(FLAGS) -c $< -o $@
