@@ -70,7 +70,6 @@ void	*free_all(char **result, int i){
 
 char	**ft_split(char const *s, char c)
 {
-	int		len_word;
 	int		i;
 	char	**result;
 

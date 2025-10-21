@@ -14,11 +14,13 @@
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	unsigned char	*s;
+	void	*s;
 
+	if(size != 0 && nmemb > SIZE_MAX / size)
+		return (NULL);
 	s = malloc(nmemb * size);
 	if (!s)
 		return (NULL);
 	ft_bzero(s, (nmemb * size));
-	return ((void *)s);
+	return (s);
 }

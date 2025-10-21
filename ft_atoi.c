@@ -16,17 +16,17 @@ int	ft_atoi(const char *s)
 {
 	int	i;
 	int	result;
-	int	sing;
+	int	sign;
 
 	i = 0;
 	result = 0;
-	sing = 1;
+	sign = 1;
 	while (s[i] == ' ' || (s[i] >= 9 && s[i] <= 13))
 		i++;
 	if (s[i] == '-' || s[i] == '+')
 	{
 		if (s[i] == '-')
-			sing *= -1;
+			sign *= -1;
 		i++;
 	}
 	while (s[i] >= '0' && s[i] <= '9')
@@ -34,5 +34,5 @@ int	ft_atoi(const char *s)
 		result = result * 10 + (s[i] - '0');
 		i++;
 	}
-	return (result * sing);
+	return (result * sign);
 }

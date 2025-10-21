@@ -15,13 +15,15 @@
 int	len_s(int n)
 {
 	int	i;
+	long	nb;
 
-	i = (n <= 0);
+	nb = n;
+	i = (nb <= 0);
 	if (i == 1)
-		n *= -1;
-	while (n > 0)
+		nb *= -1;
+	while (nb > 0)
 	{
-		n /= 10;
+		nb /= 10;
 		i++;
 	}
 	return (i);

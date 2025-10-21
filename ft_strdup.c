@@ -15,8 +15,8 @@
 char	*ft_strdup(const char *s)
 {
 	char	*dup;
-	int		len;
-	int		i;
+	size_t		len;
+	size_t		i;
 
 	len = ft_strlen(s);
 	dup = malloc(len * sizeof(char) + 1);
