@@ -18,6 +18,8 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 	unsigned char		*d;
 	size_t				i;
 
+	if(!dest || !src)
+		return NULL;
 	s = src;
 	d = dest;
 	i = 0;
