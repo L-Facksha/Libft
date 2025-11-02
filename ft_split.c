@@ -6,7 +6,7 @@
 /*   By: azebahad <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 12:25:08 by azebahad          #+#    #+#             */
-/*   Updated: 2025/10/17 12:25:10 by azebahad         ###   ########.fr       */
+/*   Updated: 2025/10/21 17:54:40 by azebahad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	ft_word_len(const char *s, char c)
 	return (i);
 }
 
-int	count_word(const char *s, int c)
+int	count_word(const char *s, char c)
 {
 	int	count;
 
@@ -61,8 +61,9 @@ char	*ftt_strdup(const char *s, char c)
 	return (dup);
 }
 
-void	*free_all(char **result, int i){
-	while(i-- > 0)
+void	*free_all(char **result, int i)
+{
+	while (i-- > 0)
 		free(result[i]);
 	free(result);
 	return (NULL);
@@ -73,7 +74,10 @@ char	**ft_split(char const *s, char c)
 	int		i;
 	char	**result;
 
-	if(!s || !(result = malloc((count_word(s, c) + 1) * sizeof(char *))))
+	if (!s)
+		return (NULL);
+	result = malloc((count_word(s, c) + 1) * sizeof(char *));
+	if (!result)
 		return (NULL);
 	i = 0;
 	while (*s)
@@ -83,7 +87,7 @@ char	**ft_split(char const *s, char c)
 		if (*s)
 		{
 			result[i] = ftt_strdup(s, c);
-			if(!result[i])
+			if (!result[i])
 				return (free_all(result, i));
 			i++;
 			while (*s && *s != c)

@@ -14,7 +14,7 @@ NAME = libft.a
 
 CC = gcc
 
-FLAGS =	-Wall -Wextra -Werror
+CFLAGS =	-Wall -Wextra -Werror
 
 SRC = ft_atoi.c ft_itoa.c ft_putendl_fd.c ft_strlcat.c ft_substr.c ft_bzero.c  \
 	ft_putnbr_fd.c ft_strlcpy.c ft_tolower.c ft_calloc.c ft_memchr.c \
@@ -38,9 +38,6 @@ $(NAME): $(OBJECT)
 bonus: $(OBJECT) $(BONUS_OBJ)
 	ar rcs $(NAME) $(OBJECT) $(BONUS_OBJ)
 
-%.o: %.c 
-	$(CC) $(FLAGS) -c $< -o $@
-
 clean:
 	rm -f $(OBJECT) $(BONUS_OBJ)
 
@@ -48,3 +45,5 @@ fclean: clean
 	rm -f $(NAME)
 
 re:	fclean all
+
+.PHONY: all bonus clean fclean re

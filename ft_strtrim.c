@@ -24,8 +24,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	while (s1[start] && ft_strchr(set, s1[start]))
 		start++;
 	end = ft_strlen(s1);
-	if(start >= end)
-		return(ft_strdup(""));
+	if (start >= end)
+		return (ft_strdup(""));
 	end--;
 	while (end > start && ft_strchr(set, s1[end]))
 		end--;

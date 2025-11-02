@@ -15,9 +15,9 @@
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*str;
-	size_t		len1;
-	size_t		len2;
-	size_t		i;
+	size_t	len1;
+	size_t	len2;
+	size_t	i;
 
 	if (!s1 || !s2)
 		return (NULL);

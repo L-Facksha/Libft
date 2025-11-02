@@ -14,7 +14,7 @@
 
 int	len_s(int n)
 {
-	int	i;
+	int		i;
 	long	nb;
 
 	nb = n;
